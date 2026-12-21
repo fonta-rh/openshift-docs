@@ -11,11 +11,15 @@ A two-node {product-title} cluster with fencing (TNF) recovers from many failure
 
 Do not work through the procedures in sequence. Each procedure applies to one scenario, and running a procedure for a different scenario can make recovery harder. In particular, manually restoring corosync quorum applies to exactly one scenario and is not a fallback for other failed recovery attempts.
 
+NOTE: Recovery times in this table were measured on virtual machines. Real hardware, especially the BMC and firmware start-up, is slower, so allow more time.
+
 [IMPORTANT]
 ====
 If the diagnostics show that fencing is unavailable, for example because the BMC is unreachable or rejects the credentials, repair fencing first. An unavailable fence device blocks automatic recovery in every other scenario.
 ====
 
+// Timings: measured 2026-12-21 on 5.1.0-rc.2 virtual machines with a simulated (sushy-tools) BMC; update row from the 5.0.1 update run (VMs). Hardware not measured.
+// The "Intervene if ... after 15/20 minutes" thresholds are editorial margins over the measured values, not measurements. Confirm with engineering.
 .Recovery paths
 [cols="3,2,2,3",options="header"]
 |===
@@ -32,8 +36,8 @@ If the diagnostics show that fencing is unavailable, for example because the BMC
 | xref:../installing_tnf/operating-a-degraded-tnf.adoc#resolving-a-failed-node-not-rejoining-after-power-on_operating-a-degraded-tnf[Resolving a failed node not rejoining after power-on]
 
 | A node is `UNCLEAN (offline)` and fencing is in progress
-| Pacemaker fences the node through its BMC.
-| TO_MEASURE
+| Pacemaker fences the node through its BMC, and the node restarts.
+| In testing, fencing completed in 10 seconds, and the cluster was fully healthy about 7 minutes after the fence. Intervene if the node is still `UNCLEAN` or `OFFLINE` after 15 minutes.
 | xref:../installing_tnf/operating-a-degraded-tnf.adoc#resolving-a-fencing-failure-in-tnf_operating-a-degraded-tnf[Resolving a fencing failure]
 
 | A node was fenced, and `etcd` is not started on the surviving node
@@ -48,12 +52,12 @@ If the diagnostics show that fencing is unavailable, for example because the BMC
 
 | An update is in progress: the `etcd` cluster Operator is `Progressing`, nodes report `Healthy=False` in turn, and the API returns errors for short periods
 | The update completes by itself.
-| TO_MEASURE
+| In testing, each node took 11 to 13 minutes, and the whole update 64 to 70 minutes.
 | If the symptoms persist, run the diagnostics again. If a node was fenced during the update, see xref:../installing_tnf/updating-tnf.adoc#tnf-recovering-an-update-interrupted-by-fencing_updating-tnf[Recovering from an update interrupted by fencing].
 
 | Both nodes lost power, and both can be powered on
 | The cluster re-forms after both nodes start.
-| TO_MEASURE
+| In testing, the cluster was fully healthy about 8 minutes after both nodes were powered on. Intervene if it is not healthy 20 minutes after both nodes are powered on.
 | xref:../installing_tnf/install-post-tnf.adoc#tnf-recovering-dual-node-power-loss_install-post-tnf[Recovering from dual node power loss in a TNF cluster]
 
 | `Quorate: No`, and only one node can be powered on

@@ -27,8 +27,7 @@ $ oc adm must-gather
 +
 [source,terminal]
 ----
-$ sudo toolbox
-# sos report -k crio.all=on -k crio.logs=on
+$ sudo sos report -k crio.all=on -k crio.logs=on
 ----
 +
 The archive includes the Pacemaker and corosync logs and configuration.
