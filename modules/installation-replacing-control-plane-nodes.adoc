@@ -404,4 +404,4 @@ $ oc delete job tnf-after-setup-job-<node_name>
 
 .Verification
 
-For information about verifying that both control plane nodes and etcd are operating correctly, see "Verifying etcd health in a two-node OpenShift cluster with fencing".
+For information about verifying that both control plane nodes and etcd are operating correctly, see "Verifying the cluster after recovery".

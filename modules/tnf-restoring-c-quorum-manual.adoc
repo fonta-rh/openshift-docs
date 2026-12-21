@@ -155,7 +155,7 @@ In the `journalctl -u pacemaker` output, look for decisions made by the `podman-
 
 * The `pcs quorum status` output reports `Quorate: Yes`.
 * The `pcs resource status etcd` output shows the `podman-etcd` resource as started on the surviving node.
-* For information about verifying etcd health, see "Verifying etcd health in a two-node {product-title} cluster with fencing".
+* For information about verifying etcd health, see "Verifying the cluster after recovery".
 
 .Next steps
 
