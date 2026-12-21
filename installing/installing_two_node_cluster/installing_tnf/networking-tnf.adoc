@@ -23,6 +23,6 @@ include::modules/installation-two-node-ingress-lb-configuration.adoc[leveloffset
 
 * xref:../../../installing/installing_two_node_cluster/installing_tnf/installing-two-node-fencing.adoc#installing-two-node-fencing[Preparing to install a two-node OpenShift cluster with fencing]
 
-* xref:../../../installing/installing_two_node_cluster/installing_tnf/operating-a-degraded-tnf.adoc#operating-a-degraded-tnf[Operating a degraded two-node OpenShift cluster with fencing]
+* xref:../../../installing/installing_two_node_cluster/installing_tnf/operating-a-degraded-tnf.adoc#operating-a-degraded-tnf[Operating a two-node OpenShift cluster with fencing]
 
 * link:https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/configuring_and_managing_high_availability_clusters/index[Configuring and managing high availability clusters in RHEL]

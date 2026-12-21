@@ -80,7 +80,7 @@ In the `journalctl -u kubelet` output, look for startup errors from the kubelet 
 $ sudo pcs stonith config
 ----
 +
-If the fencing credentials are wrong or outdated, repair them as described in xref:../installing_tnf/install-post-tnf.adoc#tnf-updating-fencing-credentials-manually_install-post-tnf[Manually updating fencing credentials] or xref:../installing_tnf/install-post-tnf.adoc#updating-fencing-credentials-script_install-post-tnf[Updating fencing credentials by using the script].
+If the fencing credentials are wrong or outdated, repair them as described in xref:../installing_tnf/install-post-tnf.adoc#tnf-updating-fencing-credentials-manually_install-post-tnf[Manually updating fencing credentials] or xref:../installing_tnf/operating-a-degraded-tnf.adoc#updating-fencing-credentials-script_operating-a-degraded-tnf[Updating fencing credentials by using the script].
 
 .Verification
 

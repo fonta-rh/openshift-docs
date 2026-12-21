@@ -455,18 +455,18 @@ Topics:
       File: networking-tnf
     - Name: Installing a two-node OpenShift cluster with fencing
       File: install-tnf
-    - Name: Operating a degraded two-node OpenShift cluster with fencing
+    - Name: Operating a two-node OpenShift cluster with fencing
       File: operating-a-degraded-tnf
     - Name: Updating a two-node OpenShift cluster with fencing
       File: updating-tnf
+    - Name: Tuning the fencing parameters for a two-node OpenShift cluster with fencing
+      File: tuning-fencing-parameters-tnf
     - Name: Monitoring a two-node OpenShift cluster with fencing
       File: monitoring-two-node-fencing
     - Name: Diagnosing a two-node OpenShift cluster with fencing
       File: diagnosing-tnf
-    - Name: Post-installation troubleshooting and recovery
+    - Name: Troubleshooting and recovering a two-node OpenShift cluster with fencing
       File: install-post-tnf
-    - Name: Tuning the fencing parameters for a two-node OpenShift cluster with fencing
-      File: tuning-fencing-parameters-tnf
 - Name: Installing on bare metal
   Dir: installing_bare_metal
   Distros: openshift-origin,openshift-enterprise

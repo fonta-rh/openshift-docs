@@ -104,4 +104,4 @@ $ oc get events -n openshift-etcd --sort-by=.lastTimestamp | grep Pacemaker
 
 .Next steps
 
-* If the status is stale, or the API is not reachable, check the Pacemaker status directly on a control plane node. For more information, see xref:../installing_tnf/operating-a-degraded-tnf.adoc#verifying-tnf-cluster-state_operating-a-degraded-tnf[Verifying TNF cluster state].
+* If the status is stale, or the API is not reachable, check the Pacemaker status directly on a control plane node. For more information, see xref:../installing_tnf/diagnosing-tnf.adoc#tnf-gathering-information-node_diagnosing-tnf[Gathering information from a control plane node].

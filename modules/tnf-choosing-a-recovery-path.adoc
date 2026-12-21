@@ -33,22 +33,22 @@ If the diagnostics show that fencing is unavailable, for example because the BMC
 | One node is `OFFLINE`, the surviving node is quorate, and the failed node was powered on again
 | The node rejoins the cluster.
 | 25 minutes after power-on
-| xref:../installing_tnf/operating-a-degraded-tnf.adoc#resolving-a-failed-node-not-rejoining-after-power-on_operating-a-degraded-tnf[Resolving a failed node not rejoining after power-on]
+| xref:../installing_tnf/install-post-tnf.adoc#resolving-a-failed-node-not-rejoining-after-power-on_install-post-tnf[Resolving a failed node not rejoining after power-on]
 
 | A node is `UNCLEAN (offline)` and fencing is in progress
 | Pacemaker fences the node through its BMC, and the node restarts.
 | In testing, fencing completed in 10 seconds, and the cluster was fully healthy about 7 minutes after the fence. Intervene if the node is still `UNCLEAN` or `OFFLINE` after 15 minutes.
-| xref:../installing_tnf/operating-a-degraded-tnf.adoc#resolving-a-fencing-failure-in-tnf_operating-a-degraded-tnf[Resolving a fencing failure]
+| xref:../installing_tnf/install-post-tnf.adoc#resolving-a-fencing-failure-in-tnf_install-post-tnf[Resolving a fencing failure]
 
 | A node was fenced, and `etcd` is not started on the surviving node
 | Pacemaker retries the `etcd` start.
 | 10 minutes. This bounds a single start attempt, and Pacemaker keeps retrying after it.
-| xref:../installing_tnf/operating-a-degraded-tnf.adoc#resolving-etcd-not-recovering-on-the-surviving-node_operating-a-degraded-tnf[Resolving etcd not recovering on the surviving node]
+| xref:../installing_tnf/install-post-tnf.adoc#resolving-etcd-not-recovering-on-the-surviving-node_install-post-tnf[Resolving etcd not recovering on the surviving node]
 
 | A fence device is unhealthy, for example the BMC is unreachable or returns an HTTP 401 error
 | None
 | Immediately
-| xref:../installing_tnf/install-post-tnf.adoc#troubleshooting-fencing-issues_install-post-tnf[Troubleshooting fencing issues], and xref:../installing_tnf/install-post-tnf.adoc#updating-fencing-credentials-script_install-post-tnf[Updating fencing credentials by using the script] if the credentials changed
+| xref:../installing_tnf/install-post-tnf.adoc#troubleshooting-fencing-issues_install-post-tnf[Troubleshooting fencing issues], and xref:../installing_tnf/operating-a-degraded-tnf.adoc#updating-fencing-credentials-script_operating-a-degraded-tnf[Updating fencing credentials by using the script] if the credentials changed
 
 | An update is in progress: the `etcd` cluster Operator is `Progressing`, nodes report `Healthy=False` in turn, and the API returns errors for short periods
 | The update completes by itself.

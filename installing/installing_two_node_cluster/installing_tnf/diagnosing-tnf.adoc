@@ -44,6 +44,6 @@ include::modules/tnf-choosing-a-recovery-path.adoc[leveloffset=+1]
 
 * xref:../installing_tnf/monitoring-two-node-fencing.adoc#monitoring-two-node-fencing[Monitoring a two-node OpenShift cluster with fencing]
 
-* xref:../installing_tnf/operating-a-degraded-tnf.adoc#operating-a-degraded-tnf[Operating a degraded two-node OpenShift cluster with fencing]
+* xref:../installing_tnf/operating-a-degraded-tnf.adoc#operating-a-degraded-tnf[Operating a two-node OpenShift cluster with fencing]
 
-* xref:../installing_tnf/install-post-tnf.adoc#installing-post-tnf[Post-installation troubleshooting and recovery]
+* xref:../installing_tnf/install-post-tnf.adoc#installing-post-tnf[Troubleshooting and recovering a two-node OpenShift cluster with fencing]

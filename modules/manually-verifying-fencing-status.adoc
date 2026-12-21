@@ -1,6 +1,6 @@
 //Module included in the following assemblies:
 //
-// *installing/installing_two_node_cluster/installing_tnf/install-post-tnf.adoc
+// * installing/installing_two_node_cluster/installing_tnf/diagnosing-tnf.adoc
 
 :_mod-docs-content-type: PROCEDURE
 [id="manually-verifying-fencing-status_{context}"]
@@ -141,7 +141,7 @@ Flags:            2Node WaitForAll
 +
 [NOTE]
 ====
-`Quorate` reports corosync-level cluster quorum, which is separate from etcd quorum. Pacemaker cannot schedule fencing or recover resources while corosync quorum is lost (`Quorate: No`), even if etcd itself still reports its members as healthy. If both control plane nodes lost power and only one can be restarted, corosync quorum does not recover automatically. See xref:../installing_tnf/install-post-tnf.adoc#installation-manual-recovering-when-auto-recovery-is-unavail_install-post-tnf[Manually recovering from a disruption event when automated recovery is unavailable] to restore it.
+`Quorate` reports corosync-level cluster quorum, which is separate from etcd quorum. Pacemaker cannot schedule fencing or recover resources while corosync quorum is lost (`Quorate: No`), even if etcd itself still reports its members as healthy. If both control plane nodes lost power and only one can be restarted, corosync quorum does not recover automatically. See xref:../installing_tnf/install-post-tnf.adoc#tnf-restoring-c-quorum-manual_install-post-tnf[Manually restoring corosync quorum after dual node power loss] to restore it.
 ====
 
 . Check whether the cluster daemons are running by running the following command:
@@ -168,5 +168,5 @@ If `corosync`, `pacemaker`, or `pcsd` is not `active (running)`, Pacemaker canno
 [role="_additional-resources"]
 .Additional resources
 
-* xref:../installing_tnf/install-post-tnf.adoc#exit-codes-for-fencing-validator-script_install-post-tnf[Exit codes for fencing-validator script]
+* xref:../installing_tnf/diagnosing-tnf.adoc#exit-codes-for-fencing-validator-script_diagnosing-tnf[Exit codes for fencing-validator script]
 * xref:../installing_tnf/install-post-tnf.adoc#troubleshooting-fencing-issues_install-post-tnf[Why fencing might not occur]

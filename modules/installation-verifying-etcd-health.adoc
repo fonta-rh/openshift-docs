@@ -1,9 +1,13 @@
+// Module included in the following assemblies:
+//
+// * installing/installing_two_node_cluster/installing_tnf/install-post-tnf.adoc
+
 :_mod-docs-content-type: PROCEDURE
 [id="installation-verifying-etcd-health_{context}"]
-= Verifying etcd health in a two-node OpenShift cluster with fencing
+= Verifying the cluster after recovery
 
 [role="_abstract"]
-After completing node recovery or maintenance procedures, verify that both control plane nodes and etcd are operating correctly.
+After you complete a recovery, node replacement, or maintenance procedure on a two-node {product-title} cluster with fencing (TNF), verify that both control plane nodes, etcd, Pacemaker, and fencing are healthy before you consider the cluster recovered.
 
 .Prerequisites
 
@@ -12,42 +16,46 @@ After completing node recovery or maintenance procedures, verify that both contr
 
 .Procedure
 
-. Check the overall node status by running the following command:
+. Check that both control plane nodes are in the `Ready` state by running the following command:
 +
 [source,terminal]
 ----
 $ oc get nodes
 ----
-+
-This command verifies that both control plane nodes are in the `Ready` state, indicating that they can receive workloads for scheduling.
 
-. Verify the status of the `cluster-etcd-operator` by running the following command:
+. Check that no cluster Operator is `Degraded` by running the following command:
++
+[source,terminal]
+----
+$ oc get co
+----
++
+If the `etcd` cluster Operator reports a problem, review its conditions by running the following command:
 +
 [source,terminal]
 ----
 $ oc describe co/etcd
 ----
-+
-The `cluster-etcd-operator` manages and reports on the health of your etcd setup. Reviewing its status helps you identify any ongoing issues or degraded conditions.
 
-. Review the etcd member list by running the following command:
+. On either control plane node, review the `etcd` member list by running the following command:
 +
+// SME-VERIFY (OCPEDGE-3203): podman form replaces `oc rsh -n openshift-etcd <etcd_pod>`, because etcd runs in podman on TNF. Matches resolving-a-failed-node-not-rejoining-after-power-on; not yet live-verified.
 [source,terminal]
 ----
-$ oc rsh -n openshift-etcd <etcd_pod> etcdctl member list -w table
+$ sudo podman exec etcd etcdctl member list -w table
 ----
 +
-This command shows the current etcd members and their roles. Look for any nodes marked as `learner`, which indicates that they are in the process of becoming voting members.
+Both members must be listed as started voting members. A member that is marked as a `learner` is still catching up with its peer and is not yet promoted. Wait and run the command again.
 
-. Review the Pacemaker resource status by running the following command on either control plane node:
+. On either control plane node, review the Pacemaker status by running the following command:
 +
 [source,terminal]
 ----
 $ sudo pcs status --full
 ----
 +
-This command provides a detailed overview of all resources managed by Pacemaker. You must ensure that the following conditions are met:
+Ensure that the following conditions are met:
 +
-** Both nodes are online.
-** The `kubelet` and `etcd` resources are running.
-** Fencing is correctly configured for both nodes.
+** Both nodes are `Online`.
+** The `kubelet` and `etcd` resources are `Started` on both nodes.
+** Both fencing devices are `Started`, and no `Failed Resource Actions` are listed.

@@ -15,6 +15,8 @@ A two-node {product-title} cluster with fencing (TNF) ships several alerts in th
 
 Each alert includes a `runbook_url` annotation that links to detailed investigation and remediation steps.
 
+When a `critical` alert fires, or a `warning` alert fires outside planned maintenance, diagnose the cluster before you change anything: start with xref:../installing_tnf/diagnosing-tnf.adoc#tnf-gathering-information-api_diagnosing-tnf[Gathering information from the API], and then follow the matching row in xref:../installing_tnf/diagnosing-tnf.adoc#tnf-choosing-a-recovery-path_diagnosing-tnf[Choosing a recovery path].
+
 The cluster-level alerts describe the cluster as a whole and have no labels.
 
 .Cluster-level TNF alerts
@@ -47,7 +49,7 @@ The node-level alerts carry a `node` label that identifies the affected node.
 
 | `TNFNodeFencingUnavailable`
 | `critical`
-| All fence devices for the node are unhealthy, so the node cannot be fenced. Common causes are an unreachable BMC or invalid credentials. Restore fencing before relying on the cluster for high availability.
+| All fence devices for the node are unhealthy, so the node cannot be fenced. Common causes are an unreachable BMC or invalid credentials. Restore fencing before relying on the cluster for high availability. See xref:../installing_tnf/install-post-tnf.adoc#troubleshooting-fencing-issues_install-post-tnf[Why fencing might not occur].
 | link:https://github.com/openshift/runbooks/blob/master/alerts/cluster-etcd-operator/TNFNodeFencingUnavailable.md[Runbook]
 
 | `TNFNodeFencingDegraded`

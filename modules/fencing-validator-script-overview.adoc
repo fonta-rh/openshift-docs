@@ -1,6 +1,6 @@
 //Module included in the following assemblies:
 //
-// *installing/installing_two_node_cluster/installing_tnf/install-post-tnf.adoc
+// * installing/installing_two_node_cluster/installing_tnf/diagnosing-tnf.adoc
 
 :_mod-docs-content-type: CONCEPT
 [id="fencing-validator-script-overview_{context}"]

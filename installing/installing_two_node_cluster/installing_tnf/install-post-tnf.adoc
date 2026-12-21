@@ -1,67 +1,74 @@
 :_mod-docs-content-type: ASSEMBLY
 [id="installing-post-tnf"]
-= Post-installation troubleshooting and recovery
+= Troubleshooting and recovering a two-node OpenShift cluster with fencing
 include::_attributes/common-attributes.adoc[]
 :context: install-post-tnf
 
 toc::[]
 
 [role="_abstract"]
-You can troubleshoot and restore a two-node {product-title} cluster with fencing (TNF) after a disruption event. Manually recover services when automated recovery is unavailable, replace degraded control plane nodes, and use the `fencing_validator` script to verify cluster health.
+You can restore a two-node {product-title} cluster with fencing (TNF) when automatic recovery does not resolve a disruption. Each procedure in this section applies to one scenario. Identify your scenario first by following "Diagnosing a two-node OpenShift cluster with fencing", and then follow only the procedure that the recovery table points to.
+
+[IMPORTANT]
+====
+Do not work through the procedures in sequence. Running a procedure for a different scenario can make recovery harder.
+====
 
 [NOTE]
 ====
 The procedures in this section require SSH access to the control plane nodes.
 ====
 
-include::modules/fencing-credential-management.adoc[leveloffset=+1]
+[id="tnf-recovery-fencing-problems_{context}"]
+== Fencing problems
 
-include::modules/updating-fencing-credentials-script.adoc[leveloffset=+1]
+If fencing is unavailable, repair it before you attempt any other recovery. An unavailable fence device blocks automatic recovery in every other scenario.
 
-include::modules/troubleshooting-fencing-credential-updates.adoc[leveloffset=+1]
+include::modules/troubleshooting-fencing-issues.adoc[leveloffset=+2]
 
-// TNF recovery: identify your scenario first
-include::modules/tnf-understanding-c-quorum.adoc[leveloffset=+1]
+include::modules/troubleshooting-fencing-credential-updates.adoc[leveloffset=+2]
 
-include::modules/tnf-recovery-scenarios-overview.adoc[leveloffset=+1]
+include::modules/tnf-updating-fencing-credentials-manually.adoc[leveloffset=+2]
 
-include::modules/tnf-updating-fencing-credentials-manually.adoc[leveloffset=+1]
+include::modules/resolving-a-fencing-failure-in-tnf.adoc[leveloffset=+2]
 
-include::modules/tnf-recovering-single-node-failure.adoc[leveloffset=+1]
+[id="tnf-recovery-one-node-down_{context}"]
+== One node is down
 
-include::modules/tnf-recovering-dual-node-power-loss.adoc[leveloffset=+1]
+When one control plane node fails, the surviving node keeps corosync quorum and runs the cluster in a degraded state. Use these procedures when the cluster does not recover automatically within the window in the recovery table.
 
-include::modules/tnf-restoring-c-quorum-manual.adoc[leveloffset=+1]
+include::modules/tnf-recovering-single-node-failure.adoc[leveloffset=+2]
+
+include::modules/resolving-etcd-not-recovering-on-the-surviving-node.adoc[leveloffset=+2]
+
+include::modules/resolving-a-failed-node-not-rejoining-after-power-on.adoc[leveloffset=+2]
+
+[id="tnf-recovery-both-nodes-down_{context}"]
+== Both nodes lost power
+
+include::modules/tnf-recovering-dual-node-power-loss.adoc[leveloffset=+2]
+
+[id="tnf-recovery-corosync-quorum_{context}"]
+== Corosync quorum is lost and only one node can restart
+
+include::modules/tnf-understanding-c-quorum.adoc[leveloffset=+2]
+
+include::modules/tnf-restoring-c-quorum-manual.adoc[leveloffset=+2]
+
+[id="tnf-recovery-replacing-node_{context}"]
+== Replacing a control plane node
+
+include::modules/installation-replacing-control-plane-nodes.adoc[leveloffset=+2]
+
+// Verifying the cluster after recovery
+include::modules/installation-verifying-etcd-health.adoc[leveloffset=+1]
 
 [role="_additional-resources"]
-.Additional resources
+[id="additional-resources_{context}"]
+== Additional resources
+
+* xref:../installing_tnf/diagnosing-tnf.adoc#tnf-choosing-a-recovery-path_diagnosing-tnf[Choosing a recovery path]
 
 * xref:../../../backup_and_restore/control_plane_backup_and_restore/backing-up-etcd.adoc#backup-etcd-restoring_backing-up-etcd[Restoring etcd from a backup]
 
-* xref:../installing_tnf/install-post-tnf.adoc#installation-verifying-etcd-health_install-post-tnf[Verifying etcd health in a two-node OpenShift cluster with fencing]
-
 * xref:../../../support/gathering-cluster-data.adoc#about-sosreport_gathering-cluster-data[Gathering an sosreport for {product-title}]
-
-// Replacing control plane nodes
-include::modules/installation-replacing-control-plane-nodes.adoc[leveloffset=+1]
-
-// Verifying etcd health in a two-node OpenShift cluster with fencing
-include::modules/installation-verifying-etcd-health.adoc[leveloffset=+1]
-
-include::modules/fencing-validator-script-overview.adoc[leveloffset=+1]
-
-include::modules/fencing-validator-script-prerequisites.adoc[leveloffset=+2]
-
-include::modules/command-line-options-for-fencing-validator-script.adoc[leveloffset=+2]
-
-include::modules/fencing-validator-script-for-non-disruptive-checks.adoc[leveloffset=+2]
-
-include::modules/fencing-validator-script-for-disruptive-checks.adoc[leveloffset=+2]
-
-include::modules/exit-codes-for-fencing-validator-script.adoc[leveloffset=+2]
-
-include::modules/transport-mode-for-fencing-validator-script.adoc[leveloffset=+2]
-
-include::modules/manually-verifying-fencing-status.adoc[leveloffset=+1]
-
-include::modules/troubleshooting-fencing-issues.adoc[leveloffset=+1]
