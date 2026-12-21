@@ -1,0 +1,49 @@
+:_mod-docs-content-type: ASSEMBLY
+[id="diagnosing-tnf"]
+= Diagnosing a two-node OpenShift cluster with fencing
+include::_attributes/common-attributes.adoc[]
+:context: diagnosing-tnf
+
+toc::[]
+
+[role="_abstract"]
+When a two-node {product-title} cluster with fencing (TNF) misbehaves, diagnose it in a fixed order and follow exactly one recovery procedure. Gather information from the API first, then from a control plane node if the API is unavailable or points to Pacemaker. Then use the recovery table to learn whether the cluster recovers automatically and how long to wait before you intervene.
+
+[NOTE]
+====
+Gathering information from a control plane node requires SSH access to the node.
+====
+
+include::modules/tnf-gathering-information-api.adoc[leveloffset=+1]
+
+include::modules/tnf-gathering-information-node.adoc[leveloffset=+1]
+
+include::modules/manually-verifying-fencing-status.adoc[leveloffset=+1]
+
+include::modules/fencing-validator-script-overview.adoc[leveloffset=+1]
+
+include::modules/fencing-validator-script-prerequisites.adoc[leveloffset=+2]
+
+include::modules/command-line-options-for-fencing-validator-script.adoc[leveloffset=+2]
+
+include::modules/fencing-validator-script-for-non-disruptive-checks.adoc[leveloffset=+2]
+
+include::modules/fencing-validator-script-for-disruptive-checks.adoc[leveloffset=+2]
+
+include::modules/exit-codes-for-fencing-validator-script.adoc[leveloffset=+2]
+
+include::modules/transport-mode-for-fencing-validator-script.adoc[leveloffset=+2]
+
+include::modules/tnf-collecting-support-data.adoc[leveloffset=+1]
+
+include::modules/tnf-choosing-a-recovery-path.adoc[leveloffset=+1]
+
+[role="_additional-resources"]
+[id="additional-resources_{context}"]
+== Additional resources
+
+* xref:../installing_tnf/monitoring-two-node-fencing.adoc#monitoring-two-node-fencing[Monitoring a two-node OpenShift cluster with fencing]
+
+* xref:../installing_tnf/operating-a-degraded-tnf.adoc#operating-a-degraded-tnf[Operating a degraded two-node OpenShift cluster with fencing]
+
+* xref:../installing_tnf/install-post-tnf.adoc#installing-post-tnf[Post-installation troubleshooting and recovery]

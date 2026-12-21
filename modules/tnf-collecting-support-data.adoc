@@ -1,0 +1,38 @@
+// Module included in the following assemblies:
+//
+// * installing/installing_two_node_cluster/installing_tnf/diagnosing-tnf.adoc
+
+:_mod-docs-content-type: PROCEDURE
+[id="tnf-collecting-support-data_{context}"]
+= Collecting data for Red Hat Support
+
+[role="_abstract"]
+If you cannot resolve the problem with the procedures in this documentation, collect cluster and node data before you restart or replace anything. Recovery actions overwrite the logs and state that support needs to find the root cause.
+
+.Prerequisites
+
+* You have SSH access to the control plane nodes.
+* If the API is reachable, you have access to the cluster as a user with the `cluster-admin` role.
+
+.Procedure
+
+. If the API is reachable, collect a must-gather archive by running the following command:
++
+[source,terminal]
+----
+$ oc adm must-gather
+----
+
+. On each control plane node that is reachable, collect a `sosreport` archive by running the following commands:
++
+[source,terminal]
+----
+$ sudo toolbox
+# sos report -k crio.all=on -k crio.logs=on
+----
++
+The archive includes the Pacemaker and corosync logs and configuration.
+
+. Save the output of the `pcs` commands from xref:../installing_tnf/diagnosing-tnf.adoc#tnf-gathering-information-node_{context}[Gathering information from a control plane node].
+
+. Attach the archives and the saved output to your support case.

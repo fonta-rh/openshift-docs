@@ -1,0 +1,99 @@
+// Module included in the following assemblies:
+//
+// * installing/installing_two_node_cluster/installing_tnf/diagnosing-tnf.adoc
+
+:_mod-docs-content-type: PROCEDURE
+[id="tnf-gathering-information-api_{context}"]
+= Gathering information from the API
+
+[role="_abstract"]
+When the {product-title} API is reachable, you can diagnose a two-node {product-title} cluster with fencing (TNF) without logging in to a control plane node. Run the checks in the following order. Stop at the first check that reports a problem, and then continue with xref:../installing_tnf/diagnosing-tnf.adoc#tnf-choosing-a-recovery-path_{context}[Choosing a recovery path].
+
+.Prerequisites
+
+* You have access to the cluster as a user with the `cluster-admin` role.
+* You installed the {oc-first}.
+
+.Procedure
+
+// Verified on a live 5.1.0-rc.2 TNF cluster (2026-12-21), healthy state.
+
+. Check that the API responds and that the cluster version is not failing by running the following command:
++
+[source,terminal]
+----
+$ oc get clusterversion
+----
++
+.Example output for a healthy cluster
+[source,terminal]
+----
+NAME      VERSION      AVAILABLE   PROGRESSING   SINCE   STATUS
+version   5.1.0-rc.2   True        False         27m     Cluster version is 5.1.0-rc.2
+----
++
+If the command fails or times out, the API is not available. Gather information from a control plane node instead; see xref:../installing_tnf/diagnosing-tnf.adoc#tnf-gathering-information-node_{context}[Gathering information from a control plane node].
+
+. Check whether the cluster version reports a failure by running the following command:
++
+[source,terminal]
+----
+$ oc get clusterversion version -o jsonpath='{range .status.conditions[?(@.type=="Failing")]}{.status}{"|"}{.message}{"\n"}{end}' | column -t -s '|'
+----
++
+The output is `False` for a healthy cluster. If the output is `True` and the message does not mention `etcd`, the problem is not specific to TNF; use the general cluster troubleshooting documentation.
+
+. Check the `etcd` cluster Operator by running the following command:
++
+[source,terminal]
+----
+$ oc get co etcd
+----
++
+.Example output for a healthy cluster
+[source,terminal]
+----
+NAME   VERSION      AVAILABLE   PROGRESSING   DEGRADED   SINCE   MESSAGE
+etcd   5.1.0-rc.2   True        False         False      28m
+----
++
+[NOTE]
+====
+The cluster Operator reports `DEGRADED` as `True` only 10 minutes after the underlying condition appears on the `etcd` custom resource (CR). Always check the CR in the next step instead of waiting for the cluster Operator.
+====
+
+. Check the Pacemaker health condition on the `etcd` CR by running the following command:
++
+[source,terminal]
+----
+$ oc get etcd cluster -o jsonpath='{.status.conditions[?(@.type=="PacemakerHealthCheckDegraded")]}{"\n"}'
+----
++
+.Example output for a healthy cluster
+[source,terminal]
+----
+{"lastTransitionTime":"2026-12-21T11:21:06Z","status":"False","type":"PacemakerHealthCheckDegraded"}
+----
++
+If `status` is `True`, the `message` field lists what is unhealthy. For the meaning of each message, and to inspect the `PacemakerCluster` resource node by node, see xref:../installing_tnf/monitoring-two-node-fencing.adoc#tnf-checking-pacemaker-health-status_monitoring-tnf[Checking Pacemaker health status from the API].
+
+. Check that the TNF setup jobs completed by running the following command:
++
+[source,terminal]
+----
+$ oc get jobs -n openshift-etcd | grep tnf
+----
++
+.Example output for a healthy cluster
+[source,terminal]
+----
+tnf-after-setup-job-master-0-637363be   Complete   1/1           6m20s      34m
+tnf-after-setup-job-master-1-64736551   Complete   1/1           6m19s      34m
+tnf-auth-job-master-0-637363be          Complete   1/1           7s         34m
+tnf-auth-job-master-1-64736551          Complete   1/1           7s         34m
+tnf-fencing-job                         Complete   1/1           6m22s      34m
+tnf-setup-job                           Complete   1/1           6m3s       34m
+tnf-update-setup-job                    Complete   1/1           11s        27m
+----
++
+All jobs report `Complete`. Job name suffixes, durations, and ages differ on your cluster. A job that is not `Complete` indicates that Pacemaker setup, fencing configuration, or an update step did not finish.

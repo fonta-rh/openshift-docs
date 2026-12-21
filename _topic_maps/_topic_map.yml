@@ -461,6 +461,8 @@ Topics:
       File: updating-tnf
     - Name: Monitoring a two-node OpenShift cluster with fencing
       File: monitoring-two-node-fencing
+    - Name: Diagnosing a two-node OpenShift cluster with fencing
+      File: diagnosing-tnf
     - Name: Post-installation troubleshooting and recovery
       File: install-post-tnf
     - Name: Tuning the fencing parameters for a two-node OpenShift cluster with fencing

@@ -1,0 +1,136 @@
+// Module included in the following assemblies:
+//
+// * installing/installing_two_node_cluster/installing_tnf/diagnosing-tnf.adoc
+
+:_mod-docs-content-type: PROCEDURE
+[id="tnf-gathering-information-node_{context}"]
+= Gathering information from a control plane node
+
+[role="_abstract"]
+When the {product-title} API is not reachable, or when the API checks point to a Pacemaker problem, gather the Pacemaker and corosync state directly from a control plane node of the two-node {product-title} cluster with fencing (TNF). Pacemaker and corosync run on the host, so these commands work without the API.
+
+.Prerequisites
+
+* You have SSH access to at least one control plane node.
+* You can run commands with `sudo` on the node.
+
+.Procedure
+
+// Verified on a live 5.1.0-rc.2 TNF cluster (RHEL 10.2, pacemaker 3.0.1, pcs 0.12.2), healthy state, 2026-12-21.
+
+. Connect to a control plane node by using SSH, and display the full cluster state by running the following command:
++
+[source,terminal]
+----
+$ sudo pcs status --full
+----
++
+.Example output for a healthy cluster
+[source,terminal]
+----
+Cluster name: TNF
+Cluster Summary:
+  * Stack: corosync (Pacemaker is running)
+  * Current DC: master-1 (2) (version 3.0.1-5.el10_2.1-ff52770) - partition with quorum
+  * 2 nodes configured
+  * 6 resource instances configured
+
+Node List:
+  * Node master-0 (1): online, feature set 3.20.1
+  * Node master-1 (2): online, feature set 3.20.1
+
+Full List of Resources:
+  * Clone Set: kubelet-clone [kubelet]:
+    * kubelet	(systemd:kubelet):	 Started master-1
+    * kubelet	(systemd:kubelet):	 Started master-0
+  * master-0_redfish	(stonith:fence_redfish):	 Started master-0
+  * master-1_redfish	(stonith:fence_redfish):	 Started master-1
+  * Clone Set: etcd-clone [etcd]:
+    * etcd	(ocf:heartbeat:podman-etcd):	 Started master-1
+    * etcd	(ocf:heartbeat:podman-etcd):	 Started master-0
+
+Migration Summary:
+----
++
+Check the following in the output:
++
+--
+* Both nodes are `online`. A node reported as `OFFLINE` is down; a node reported as `UNCLEAN (offline)` is down and not yet fenced.
+* The current DC reports `partition with quorum`. `partition WITHOUT quorum` means this node cannot make cluster decisions on its own.
+* The `kubelet`, `etcd`, and both `fence_redfish` resources are `Started`. A fence resource that is `Stopped` or `FAILED` means that fencing is unavailable for that node.
+* The `Migration Summary` and any `Failed Resource Actions` section list failed operations.
+--
++
+Example output lines are shortened. The `Node Attributes`, `Tickets`, and `Daemon Status` sections are not shown.
+
+. Check corosync quorum by running the following command:
++
+[source,terminal]
+----
+$ sudo pcs quorum status
+----
++
+.Example output for a healthy cluster
+[source,terminal]
+----
+Quorum information
+------------------
+Date:             Mon Dec 21 11:48:33 2026
+Quorum provider:  corosync_votequorum
+Nodes:            2
+Node ID:          1
+Ring ID:          1.9
+Quorate:          Yes
+
+Votequorum information
+----------------------
+Expected votes:   2
+Highest expected: 2
+Total votes:      2
+Quorum:           1
+Flags:            2Node Quorate WaitForAll
+
+Membership information
+----------------------
+    Nodeid      Votes    Qdevice Name
+         1          1         NR master-0 (local)
+         2          1         NR master-1
+----
++
+`Quorate: Yes` is expected. If `Quorate` is `No` and only one node is a member, see xref:../installing_tnf/install-post-tnf.adoc#tnf-understanding-c-quorum_install-post-tnf[Understanding corosync quorum in a TNF cluster].
+
+. Check the state of the fencing devices and the fencing history by running the following commands:
++
+[source,terminal]
+----
+$ sudo pcs stonith status
+----
++
+.Example output for a healthy cluster
+[source,terminal]
+----
+  * master-0_redfish	(stonith:fence_redfish):	 Started master-0
+  * master-1_redfish	(stonith:fence_redfish):	 Started master-1
+----
++
+[source,terminal]
+----
+$ sudo pcs stonith history
+----
++
+.Example output when no node has been fenced
+[source,terminal]
+----
+0 events found
+----
++
+Each fence event in the history shows the target node, the requester, and the time. Use it to confirm whether Pacemaker fenced a node, and when.
+
+. Review the Pacemaker log for the time of the failure by running the following command:
++
+[source,terminal]
+----
+$ sudo grep -E 'error|warning|fence|etcd' /var/log/pacemaker/pacemaker.log | tail -n 100
+----
++
+The log is readable only by `root` and the `haclient` group, so `sudo` is required.
