@@ -6,14 +6,17 @@
 = Configuring an Ingress load balancer for a two-node cluster with fencing
 
 [role="_abstract"]
-You must configure an external Ingress load balancer (LB) before you install a two-node OpenShift cluster with fencing. The Ingress LB forwards external application traffic to the Ingress Controller pods that run on the control plane nodes. Both nodes can actively receive traffic.
+An external load balancer (LB) forwards external API and application traffic to both control plane nodes. Both nodes can actively receive traffic.
+
+* On the `baremetal` platform, the cluster uses the API and Ingress virtual IP addresses (VIPs) by default, so an external load balancer is optional. To use your own load balancer instead, set `platform.baremetal.loadBalancer.type` to `UserManaged` in the `install-config.yaml` file.
+* On the `none` platform, you must configure an external load balancer before you install the cluster.
 
 .Prerequisites
 
-* You have two control plane nodes with fencing enabled.  
-* You have network connectivity from the load balancer to both control plane nodes.  
+* You have two control plane nodes with fencing enabled.
+* You have network connectivity from the load balancer to both control plane nodes.
 * You created DNS records for `api.<cluster_name>.<base_domain>` and `*.apps.<cluster_name>.<base_domain>`.
-* You have an external load balancer that supports health checks on endpoints.
+* You have a load balancer that supports health checks on endpoints.
 
 [NOTE]
 ====

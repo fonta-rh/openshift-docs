@@ -19,6 +19,30 @@ Each node bonds two network interface cards (NICs) across both TOR switches by u
 Fast LACP rate::
 When you use an LACP bond, set the LACP rate to `fast` (`lacp_rate=fast`), so that the bond sends link aggregation control protocol data units (LACPDUs) every second instead of every 30 seconds. With the default `slow` rate, a single NIC failure can take longer to detect than the Corosync token timeout. Corosync then declares the node unreachable before the bond fails over, and Pacemaker fences a healthy node.
 
+LACP bond and switch settings::
+Configure the bond on the node and the port channel on the switch separately. The node and the switch must agree on the LACP rate. The hashing setting is a node-side parameter, and the switch hashing policy is vendor-specific.
++
+.LACP settings for a two-node cluster with fencing
+[options="header",cols="1,2"]
+|===
+|Where |Setting
+
+|Node bond
+a|
+* `mode=802.3ad`
+* `lacp_rate=fast`
+* `xmit_hash_policy=encap3+4`
+
+|Switch port channel
+a|
+* Dynamic (active) LACP
+* Fast (short) LACP timer, to match `lacp_rate=fast`
+* The same MTU, VLAN configuration, speed, and duplex on all member ports
+* A vendor-supported LAG hashing policy that suits your network topology
+|===
++
+`xmit_hash_policy=encap3+4` is a Linux bonding parameter, so you configure it on the node. It is not a universal switch command. The bond uses it to select a member NIC for each outgoing flow, based on the inner IP addresses and TCP or UDP ports of supported encapsulated traffic. A single TCP connection does not use every NIC, but independent flows are distributed across the bond members.
+
 MC-LAG inter-switch link::
 The two TOR switches are connected by an MC-LAG link that allows them to present a single logical interface to each bonded NIC pair. This provides redundancy at the switch level.
 
